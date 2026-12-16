@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SINYAL TRADING PRO</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #060913;
+      --blue-royal: #2563eb;
+      --red-crimson: #e11d48;
+      --green-tp: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    *::-webkit-scrollbar {
+      display: none;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-deep);
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Latar Belakang Ambient Merah Crimson & Biru Royal */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 0%, #0d162c 0%, #060913 78%);
+    }
+
+    .orb-blue {
+      position: absolute;
+      width: 48vmax;
+      height: 48vmax;
+      top: -15vmax;
+      left: -12vmax;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.24), transparent 68%);
+      filter: blur(55px);
+      animation: floatOrb 16s ease-in-out infinite alternate;
+    }
+
+    .orb-red {
+      position: absolute;
+      width: 46vmax;
+      height: 46vmax;
+      bottom: -14vmax;
+      right: -12vmax;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(225, 29, 72, 0.22), transparent 68%);
+      filter: blur(55px);
+      animation: floatOrb 19s ease-in-out infinite alternate-reverse;
+    }
+
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(251, 113, 133, 0.04) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(ellipse at center, #000 35%, transparent 82%);
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 35%, transparent 82%);
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(5vmax, 4vmax) scale(1.12); }
+    }
+
+    /* Glassmorphism Card */
+    .glass-card {
+      position: relative;
+      background: linear-gradient(165deg, rgba(18, 26, 46, 0.80), rgba(9, 13, 25, 0.90));
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      border-radius: 24px;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.48), rgba(255, 255, 255, 0.04) 45%, rgba(251, 113, 133, 0.48));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Logo BF Animasi */
+    .logo-ring-outer {
+      transform-origin: 60px 60px;
+      animation: spinCw 8s linear infinite;
+    }
+
+    .logo-ring-inner {
+      transform-origin: 60px 60px;
+      animation: spinCcw 11s linear infinite;
+    }
+
+    .logo-pulse {
+      transform-origin: 60px 60px;
+      animation: pulseLogo 2.8s ease-in-out infinite;
+    }
+
+    @keyframes spinCw {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinCcw {
+      to { transform: rotate(-360deg); }
+    }
+
+    @keyframes pulseLogo {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(37, 99, 235, 0.5)); }
+      50% { transform: scale(1.06); filter: drop-shadow(0 0 14px rgba(225, 29, 72, 0.6)); }
+    }
+
+    /* Tombol Utama Merah Crimson - Biru Royal */
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb 0%, #6d28d9 50%, #e11d48 100%);
+      background-size: 180% 180%;
+      color: #ffffff;
+      font-weight: 700;
+      border-radius: 9999px;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.34), 0 4px 14px rgba(225, 29, 72, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background-position 0.4s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-position: 100% 50%;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(225, 29, 72, 0.4), 0 4px 16px rgba(37, 99, 235, 0.38);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Input Fields */
+    .input-field {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 15px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Dropzone dengan Overlay Input File Transparan Penuh */
+    .dropzone {
+      position: relative;
+      border: 1.5px dashed rgba(56, 189, 248, 0.5);
+      background: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.14), rgba(225, 29, 72, 0.05) 75%);
+      border-radius: 20px;
+      transition: all 0.2s ease;
+      overflow: hidden;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: #fb7185;
+      background: radial-gradient(circle at 50% 0%, rgba(225, 29, 72, 0.18), rgba(37, 99, 235, 0.14) 75%);
+      transform: translateY(-2px);
+    }
+
+    /* Laser Scan Effect */
+    .scan-container {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #03050a;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .scan-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background:
+        linear-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px) 0 0 / 100% 24px,
+        linear-gradient(90deg, rgba(251, 113, 133, 0.10) 1px, transparent 1px) 0 0 / 24px 100%;
+    }
+
+    .scan-overlay::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -70px;
+      height: 70px;
+      background: linear-gradient(180deg, transparent, rgba(37, 99, 235, 0.38), rgba(225, 29, 72, 0.58));
+      border-bottom: 2px solid #fb7185;
+      box-shadow: 0 4px 20px rgba(225, 29, 72, 0.85), 0 0 12px rgba(56, 189, 248, 0.8);
+    }
+
+    .scanning .scan-overlay {
+      opacity: 1;
+    }
+
+    .scanning .scan-overlay::before {
+      animation: laserSweep 1.7s ease-in-out infinite;
+    }
+
+    @keyframes laserSweep {
+      0% { top: -70px; }
+      100% { top: 100%; }
+    }
+
+    /* Animasi Muncul */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-rise {
+      animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* Timeline Alasan */
+    .timeline-line {
+      position: relative;
+    }
+
+    .timeline-line::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: linear-gradient(180deg, #22c55e, #38bdf8, #fb7185);
+      opacity: 0.45;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-500/30 selection:text-white">
+
+  <!-- Latar Belakang Ambient -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb-blue"></div>
+    <div class="orb-red"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Container Utama Mobile-First -->
+  <main class="max-w-md mx-auto min-h-[100dvh] flex flex-col px-4 py-4 sm:py-6">
+
+    <!-- ==================== HALAMAN AUTENTIKASI ==================== -->
+    <section id="authSection" class="flex-1 flex flex-col justify-center animate-rise">
+      <div class="flex flex-col items-center mb-5">
+        <!-- Logo BF Beranimasi -->
+        <svg class="w-24 h-24 sm:w-28 sm:h-28 mb-2" viewBox="0 0 120 120" aria-label="Logo BF">
+          <defs>
+            <linearGradient id="bfGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="50%" stop-color="#818cf8" />
+              <stop offset="100%" stop-color="#fb7185" />
+            </linearGradient>
+            <linearGradient id="ringBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#2563eb" />
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.2" />
+            </linearGradient>
+            <linearGradient id="ringRed" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#e11d48" />
+              <stop offset="100%" stop-color="#fb7185" stop-opacity="0.2" />
+            </linearGradient>
+          </defs>
+          <circle class="logo-ring-outer" cx="60" cy="60" r="54" fill="none" stroke="url(#ringBlue)" stroke-width="3" stroke-dasharray="78 24" stroke-linecap="round" />
+          <circle class="logo-ring-inner" cx="60" cy="60" r="45" fill="none" stroke="url(#ringRed)" stroke-width="2.2" stroke-dasharray="14 10" stroke-linecap="round" />
+          <g class="logo-pulse">
+            <text x="60" y="74" text-anchor="middle" font-size="40" font-weight="800" font-family="Inter, sans-serif" letter-spacing="-1" fill="url(#bfGrad)">BF</text>
+          </g>
+        </svg>
+
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-[0.22em] text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-slate-100 to-rose-400 text-center">
+          SINYAL TRADING PRO
+        </h1>
+        <p class="text-xs text-slate-400 mt-1 tracking-wide">AI XAUUSD Chart Vision &amp; Precision Signal</p>
+      </div>
+
+      <div class="glass-card p-5 sm:p-6">
+        <!-- Tab Daftar / Masuk -->
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-full bg-slate-950/70 border border-slate-800/80 mb-5">
+          <button type="button" id="tabRegister" class="py-2 text-xs sm:text-sm font-semibold rounded-full transition-all bg-gradient-to-r from-blue-600 to-rose-600 text-white shadow">
+            Daftar
+          </button>
+          <button type="button" id="tabLogin" class="py-2 text-xs sm:text-sm font-semibold rounded-full transition-all text-slate-400 hover:text-white">
+            Masuk
+          </button>
+        </div>
+
+        <!-- Form Daftar -->
+        <form id="formRegister" class="space-y-3.5" novalidate>
+          <div>
+            <label for="regUser" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Username</label>
+            <input type="text" id="regUser" class="input-field" placeholder="Minimal 3 karakter" autocomplete="username" maxlength="24" required>
+          </div>
+
+          <div>
+            <label for="regPass1" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Password Pertama</label>
+            <div class="relative">
+              <input type="password" id="regPass1" class="input-field pr-11" placeholder="Minimal 6 karakter" autocomplete="new-password" required>
+              <button type="button" id="togglePass1" aria-label="Lihat password" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-sky-400 transition-colors">
+                <svg id="eyeIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+                <svg id="eyeIconClosed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label for="regPass2" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Konfirmasi Password</label>
+            <div class="relative">
+              <input type="password" id="regPass2" class="input-field pr-11" placeholder="Ulangi password" autocomplete="new-password" required>
+              <span id="passMatchIcon" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-base font-extrabold select-none"></span>
+            </div>
+          </div>
+
+          <p id="regError" class="text-xs text-rose-400 min-h-[16px] font-medium"></p>
+
+          <button type="submit" id="btnRegister" class="btn-primary w-full py-3.5 text-sm tracking-wide">
+            Daftar Akun
+          </button>
+        </form>
+
+        <!-- Form Masuk -->
+        <form id="formLogin" class="space-y-3.5 hidden" novalidate>
+          <div>
+            <label for="logUser" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Username</label>
+            <input type="text" id="logUser" class="input-field" placeholder="Masukkan username Anda" autocomplete="username" required>
+          </div>
+
+          <div>
+            <label for="logPass" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Password</label>
+            <input type="password" id="logPass" class="input-field" placeholder="Masukkan password Anda" autocomplete="current-password" required>
+          </div>
+
+          <p id="logError" class="text-xs text-rose-400 min-h-[16px] font-medium"></p>
+
+          <button type="submit" id="btnLogin" class="btn-primary w-full py-3.5 text-sm tracking-wide">
+            Masuk
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN UTAMA APLIKASI ==================== -->
+    <section id="appSection" class="flex-1 flex flex-col gap-3.5 hidden animate-rise">
+      
+      <!-- Header Profil -->
+      <header class="glass-card p-3.5 sm:p-4 relative z-40">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div id="avatarDisplay" class="w-11 h-11 rounded-full shrink-0 flex items-center justify-center font-extrabold text-base text-white bg-gradient-to-br from-blue-600 to-rose-600 ring-2 ring-sky-400/50 shadow-lg overflow-hidden">
+              U
+            </div>
+            <div class="min-w-0">
+              <span class="block text-[10px] font-bold tracking-[0.18em] text-sky-400 uppercase">Selamat Datang</span>
+              <h2 id="displayUsername" class="text-base sm:text-lg font-bold text-white truncate">Trader</h2>
+            </div>
+          </div>
+
+          <button type="button" id="btnToggleMenu" aria-label="Pengaturan Profil" class="w-10 h-10 rounded-full flex items-center justify-center bg-slate-900/80 border border-slate-700/70 text-slate-300 hover:text-white hover:border-sky-500/60 transition-all shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Dropdown Pengaturan Profil -->
+        <div id="profileMenu" class="hidden mt-4 pt-4 border-t border-slate-800/90 space-y-3.5 animate-rise">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Pengaturan Profil</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/15 text-sky-300 border border-sky-500/30">BF Member</span>
+          </div>
+
+          <div>
+            <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Ganti Foto Profil</span>
+            <div class="relative flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-900/75 border border-slate-700/80 hover:border-sky-500/60 transition-colors cursor-pointer">
+              <span class="text-xs font-semibold text-sky-300">Pilih Gambar dari Perangkat</span>
+              <span class="text-[11px] px-2.5 py-1 rounded-full bg-blue-600/25 text-sky-200 font-semibold">Telusuri</span>
+              <input type="file" id="avFile" accept="image/*" aria-label="Pilih foto profil" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:10">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-2.5">
+            <div>
+              <label for="oldPass" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Password Lama</label>
+              <input type="password" id="oldPass" class="input-field py-2.5 text-sm" placeholder="Password saat ini" autocomplete="current-password">
+            </div>
+            <div>
+              <label for="newPass" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Password Baru</label>
+              <input type="password" id="newPass" class="input-field py-2.5 text-sm" placeholder="Minimal 6 karakter" autocomplete="new-password">
+            </div>
+          </div>
+
+          <p id="profileMsg" class="text-xs text-rose-400 min-h-[14px] font-medium"></p>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="btnChangePass" class="btn-primary py-2.5 px-3 text-xs">
+              Simpan Sandi
+            </button>
+            <button type="button" id="btnLogout" class="py-2.5 px-3 text-xs font-semibold rounded-full bg-slate-900/90 hover:bg-rose-950/60 text-slate-300 hover:text-rose-300 border border-slate-700/80 hover:border-rose-500/50 transition-all">
+              Keluar Akun
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Area Upload & Hasil Analisa Chart -->
+      <div class="glass-card p-4 sm:p-5 flex-1 flex flex-col">
+        
+        <!-- Instruksi Upload -->
+        <div id="uploadHeader" class="mb-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+              Analisa Chart XAUUSD
+            </h3>
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-800/90 text-sky-300 border border-sky-500/30">GOLD / USD</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">Unggah atau tempel (Ctrl+V) screenshot chart XAUUSD. Pastikan skala harga kanan dan candlestick terlihat jelas.</p>
+        </div>
+
+        <!-- Dropzone Pilih Gambar (dengan input file transparan penuh) -->
+        <div id="dropzone" class="dropzone flex-1 min-h-[200px] flex flex-col items-center justify-center p-6 text-center cursor-pointer">
+          <input type="file" id="chart" accept="image/*" aria-label="Pilih foto chart XAUUSD" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:10">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600/25 to-rose-600/25 border border-sky-400/30 flex items-center justify-center mb-3 shadow-lg pointer-events-none">
+            <svg class="w-7 h-7 text-sky-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+            </svg>
+          </div>
+          <span class="text-sm font-bold text-slate-100 pointer-events-none">Ketuk, Seret, atau Tempel Foto Chart</span>
+          <span class="text-xs text-slate-400 mt-1 pointer-events-none">Mendukung Galeri HP, File Manager, &amp; Screenshot (JPG/PNG/WEBP)</span>
+        </div>
+
+        <!-- Preview Gambar dengan Efek Laser Scanner -->
+        <div id="previewWrapper" class="hidden flex-col">
+          <div id="scanBox" class="scan-container relative w-full max-h-[240px] sm:max-h-[270px] flex items-center justify-center">
+            <img id="prev" src="" alt="Preview Chart XAUUSD" class="w-full h-full max-h-[240px] sm:max-h-[270px] object-contain block">
+            <div class="scan-overlay"></div>
+          </div>
+
+          <!-- Tombol Aksi Scan Ulang & Reset Ikon X -->
+          <div id="actionControls" class="flex items-center gap-2.5 mt-3">
+            <button type="button" id="btnAnalyze" class="btn-primary flex-1 py-3 px-4 text-xs sm:text-sm flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+              </svg>
+              <span>Scan &amp; Buat Sinyal</span>
+            </button>
+            <button type="button" id="btnResetChart" aria-label="Ganti Chart" class="p-3 rounded-full bg-slate-900/90 hover:bg-rose-950/60 text-slate-300 hover:text-rose-300 border border-slate-700/80 hover:border-rose-500/50 transition-all shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Status / Error Message -->
+        <div id="statusMessage" class="hidden mt-3 p-3 rounded-xl text-xs font-medium flex items-center gap-2.5"></div>
+
+        <!-- Hasil Sinyal Trading -->
+        <div id="signalResult" class="hidden mt-4 pt-4 border-t border-slate-800/90 animate-rise"></div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed left-1/2 bottom-5 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-slate-900/95 border border-sky-500/50 text-xs font-semibold text-white shadow-2xl opacity-0 pointer-events-none transition-all duration-300"></div>
+
+  <script>
+    // ==================== UTILITAS PENYIMPANAN & KEAMANAN ====================
+    const $ = (selector) => document.querySelector(selector);
+    const memoryStorage = {};
+
+    function getWindowNameStore() {
+      try {
+        const parsed = JSON.parse(window.name);
+        return parsed && parsed.STP_DATA ? parsed.STP_DATA : {};
+      } catch {
+        return {};
+      }
+    }
+
+    const storage = {
+      get(key, fallback = null) {
+        for (const storeType of ['localStorage', 'sessionStorage']) {
+          try {
+            const raw = window[storeType].getItem(key);
+            if (raw !== null && raw !== undefined) return JSON.parse(raw);
+          } catch {}
+        }
+        const wn = getWindowNameStore();
+        if (key in wn) return wn[key];
+        return key in memoryStorage ? memoryStorage[key] : fallback;
+      },
+      set(key, value) {
+        let saved = false;
+        for (const storeType of ['localStorage', 'sessionStorage']) {
+          try {
+            window[storeType].setItem(key, JSON.stringify(value));
+            saved = true;
+          } catch {}
+        }
+        memoryStorage[key] = value;
+        if (!saved) {
+          try {
+            const wn = getWindowNameStore();
+            wn[key] = value;
+            window.name = JSON.stringify({ STP_DATA: wn });
+          } catch {}
+        }
+        return true;
+      }
+    };
+
+    function showToast(message) {
+      const toastEl = $('#toast');
+      if (!toastEl) return;
+      toastEl.textContent = message;
+      toastEl.classList.remove('opacity-0', 'translate-y-2');
+      toastEl.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastEl._timer);
+      toastEl._timer = setTimeout(() => {
+        toastEl.classList.remove('opacity-100', 'translate-y-0');
+        toastEl.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
+    }
+
+    async function hashPassword(username, password) {
+      const data = new TextEncoder().encode(`stp_bf_salt:${username}:${password}`);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(hashBuffer))
+        .map((b) => b.toString(16).padStart(2, '0'))
+        .join('');
+    }
+
+    // ==================== STATE APLIKASI ====================
+    let currentUserKey = null;
+    let currentImageBase64 = null;
+    let currentImageMime = 'image/jpeg';
+    let countdownInterval = null;
+
+    // ==================== SISTEM AUTENTIKASI ====================
+    function switchAuthTab(mode) {
+      const isReg = mode === 'register';
+      $('#formRegister').classList.toggle('hidden', !isReg);
+      $('#formLogin').classList.toggle('hidden', isReg);
+
+      const activeClasses = ['bg-gradient-to-r', 'from-blue-600', 'to-rose-600', 'text-white', 'shadow'];
+      const inactiveClasses = ['text-slate-400', 'hover:text-white'];
+
+      if (isReg) {
+        $('#tabRegister').classList.add(...activeClasses);
+        $('#tabRegister').classList.remove(...inactiveClasses);
+        $('#tabLogin').classList.remove(...activeClasses);
+        $('#tabLogin').classList.add(...inactiveClasses);
+      } else {
+        $('#tabLogin').classList.add(...activeClasses);
+        $('#tabLogin').classList.remove(...inactiveClasses);
+        $('#tabRegister').classList.remove(...activeClasses);
+        $('#tabRegister').classList.add(...inactiveClasses);
+      }
+      $('#regError').textContent = '';
+      $('#logError').textContent = '';
+    }
+
+    $('#tabRegister').addEventListener('click', () => switchAuthTab('register'));
+    $('#tabLogin').addEventListener('click', () => switchAuthTab('login'));
+
+    // Toggle Lihat Password
+    $('#togglePass1').addEventListener('click', () => {
+      const input = $('#regPass1');
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      $('#eyeIconOpen').classList.toggle('hidden', isHidden);
+      $('#eyeIconClosed').classList.toggle('hidden', !isHidden);
+    });
+
+    // Validasi Kecocokan Password Real-Time
+    function checkPasswordMatch() {
+      const p1 = $('#regPass1').value;
+      const p2 = $('#regPass2').value;
+      const icon = $('#passMatchIcon');
+      if (!p2) {
+        icon.textContent = '';
+        return;
+      }
+      if (p1 === p2) {
+        icon.textContent = '✓';
+        icon.className = 'absolute right-3.5 top-1/2 -translate-y-1/2 text-base font-extrabold text-emerald-400 select-none';
+      } else {
+        icon.textContent = '✗';
+        icon.className = 'absolute right-3.5 top-1/2 -translate-y-1/2 text-base font-extrabold text-rose-400 select-none';
+      }
+    }
+
+    $('#regPass1').addEventListener('input', checkPasswordMatch);
+    $('#regPass2').addEventListener('input', checkPasswordMatch);
+
+    // Proses Daftar
+    $('#formRegister').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = $('#regUser').value.trim();
+      const p1 = $('#regPass1').value;
+      const p2 = $('#regPass2').value;
+      const errEl = $('#regError');
+
+      if (username.length < 3) {
+        errEl.textContent = 'Username minimal 3 karakter.';
+        return;
+      }
+      if (p1.length < 6) {
+        errEl.textContent = 'Password minimal 6 karakter.';
+        return;
+      }
+      if (p1 !== p2) {
+        errEl.textContent = 'Konfirmasi password tidak sesuai.';
+        return;
+      }
+
+      const users = storage.get('stp_users', {});
+      const key = username.toLowerCase();
+
+      if (users[key]) {
+        errEl.textContent = 'Username sudah terdaftar di perangkat ini.';
+        return;
+      }
+
+      users[key] = {
+        name: username,
+        pw: await hashPassword(key, p1),
+        photo: null
+      };
+
+      storage.set('stp_users', users);
+      storage.set('stp_session', key);
+      errEl.textContent = '';
+      enterApp(key);
+      showToast('Akun berhasil dibuat!');
+    });
+
+    // Proses Masuk
+    $('#formLogin').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const key = $('#logUser').value.trim().toLowerCase();
+      const password = $('#logPass').value;
+      const errEl = $('#logError');
+      const users = storage.get('stp_users', {});
+      const user = users[key];
+
+      if (!user || user.pw !== await hashPassword(key, password)) {
+        errEl.textContent = 'Username atau password salah.';
+        return;
+      }
+
+      storage.set('stp_session', key);
+      errEl.textContent = '';
+      enterApp(key);
+      showToast(`Selamat datang kembali, ${user.name}`);
+    });
+
+    // ==================== PEMBACAAN & KOMPRESI GAMBAR (FILEREADER + CANVAS) ====================
+    function isValidImageFile(file) {
+      if (!file) return false;
+      if (file.type && file.type.startsWith('image/')) return true;
+      const ext = (file.name || '').toLowerCase();
+      return /\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(ext);
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        try {
+          const reader = new FileReader();
+          reader.onload = () => {
+            if (typeof reader.result === 'string' && reader.result.startsWith('data:')) {
+              resolve(reader.result);
+            } else {
+              reject(new Error('Hasil FileReader tidak valid'));
+            }
+          };
+          reader.onerror = () => reject(reader.error || new Error('FileReader gagal'));
+          reader.readAsDataURL(file);
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    async function readImageFile(file, maxDimension = 1400, quality = 0.88) {
+      let rawDataUrl = null;
+      let fallbackObjectUrl = null;
+
+      try {
+        rawDataUrl = await readFileAsDataUrl(file);
+      } catch {
+        fallbackObjectUrl = URL.createObjectURL(file);
+        rawDataUrl = fallbackObjectUrl;
+      }
+
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const width = img.naturalWidth || img.width || 800;
+            const height = img.naturalHeight || img.height || 600;
+            const scale = Math.min(1, maxDimension / Math.max(width, height));
+
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(width * scale));
+            canvas.height = Math.max(1, Math.round(height * scale));
+
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#060913';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+            if (fallbackObjectUrl) URL.revokeObjectURL(fallbackObjectUrl);
+
+            const compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
+            const commaIdx = compressedDataUrl.indexOf(',');
+            const cleanBase64 = commaIdx !== -1 ? compressedDataUrl.slice(commaIdx + 1) : '';
+
+            if (!cleanBase64) {
+              throw new Error('Gagal mengekstrak base64');
+            }
+
+            resolve({
+              dataUrl: compressedDataUrl,
+              base64Data: cleanBase64,
+              mimeType: 'image/jpeg'
+            });
+          } catch (canvasErr) {
+            if (fallbackObjectUrl) URL.revokeObjectURL(fallbackObjectUrl);
+            // Fallback langsung menggunakan DataURL asli jika canvas gagal
+            if (rawDataUrl && rawDataUrl.startsWith('data:')) {
+              const commaIdx = rawDataUrl.indexOf(',');
+              const mimeMatch = rawDataUrl.match(/^data:([^;]+);base64,/);
+              resolve({
+                dataUrl: rawDataUrl,
+                base64Data: commaIdx !== -1 ? rawDataUrl.slice(commaIdx + 1) : '',
+                mimeType: mimeMatch ? mimeMatch[1] : 'image/jpeg'
+              });
+            } else {
+              reject(canvasErr);
+            }
+          }
+        };
+        img.onerror = () => {
+          if (fallbackObjectUrl) URL.revokeObjectURL(fallbackObjectUrl);
+          reject(new Error('Format gambar tidak dapat dimuat'));
+        };
+        img.src = rawDataUrl;
+      });
+    }
+
+    // ==================== MANAJEMEN PROFIL & SESI ====================
+    function renderAvatar() {
+      const users = storage.get('stp_users', {});
+      const user = users[currentUserKey];
+      const avEl = $('#avatarDisplay');
+      if (!avEl) return;
+      avEl.innerHTML = '';
+
+      if (user && user.photo) {
+        const img = document.createElement('img');
+        img.src = user.photo;
+        img.alt = 'Foto Profil';
+        img.className = 'w-full h-full object-cover';
+        avEl.appendChild(img);
+      } else if (user) {
+        avEl.textContent = user.name.charAt(0).toUpperCase();
+      }
+    }
+
+    function enterApp(userKey) {
+      currentUserKey = userKey;
+      const users = storage.get('stp_users', {});
+      const user = users[userKey];
+      if (!user) return;
+
+      $('#displayUsername').textContent = user.name;
+      renderAvatar();
+      $('#authSection').classList.add('hidden');
+      $('#appSection').classList.remove('hidden');
+      clearSignal();
+    }
+
+    $('#btnToggleMenu').addEventListener('click', () => {
+      $('#profileMenu').classList.toggle('hidden');
+      $('#profileMsg').textContent = '';
+    });
+
+    $('#btnLogout').addEventListener('click', () => {
+      storage.set('stp_session', null);
+      clearSignal();
+      currentUserKey = null;
+      $('#profileMenu').classList.add('hidden');
+      $('#appSection').classList.add('hidden');
+      $('#authSection').classList.remove('hidden');
+      $('#logPass').value = '';
+      showToast('Anda telah keluar dari akun');
+    });
+
+    // Upload Foto Profil (#avFile)
+    $('#avFile').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) {
+        e.target.value = '';
+        return;
+      }
+      if (!isValidImageFile(file)) {
+        $('#profileMsg').textContent = 'Pilih file gambar yang valid.';
+        e.target.value = '';
+        return;
+      }
+      try {
+        const { dataUrl } = await readImageFile(file, 220, 0.85);
+        const users = storage.get('stp_users', {});
+        if (users[currentUserKey]) {
+          users[currentUserKey].photo = dataUrl;
+          storage.set('stp_users', users);
+          renderAvatar();
+          $('#profileMsg').textContent = '';
+          showToast('Foto profil berhasil diperbarui');
+        }
+      } catch {
+        $('#profileMsg').textContent = 'Foto tidak dapat dibaca. Coba gambar lain.';
+      } finally {
+        e.target.value = '';
+      }
+    });
+
+    // Ubah Password
+    $('#btnChangePass').addEventListener('click', async () => {
+      const oldP = $('#oldPass').value;
+      const newP = $('#newPass').value;
+      const msgEl = $('#profileMsg');
+      const users = storage.get('stp_users', {});
+
+      if (!users[currentUserKey] || users[currentUserKey].pw !== await hashPassword(currentUserKey, oldP)) {
+        msgEl.textContent = 'Password lama tidak sesuai.';
+        return;
+      }
+      if (newP.length < 6) {
+        msgEl.textContent = 'Password baru minimal 6 karakter.';
+        return;
+      }
+
+      users[currentUserKey].pw = await hashPassword(currentUserKey, newP);
+      storage.set('stp_users', users);
+      msgEl.textContent = '';
+      $('#oldPass').value = '';
+      $('#newPass').value = '';
+      showToast('Password berhasil diubah');
+    });
+
+    // ==================== UNGGAH CHART & GEMINI VISION API ====================
+    function setStatus(type, text) {
+      const el = $('#statusMessage');
+      if (!el) return;
+      if (!text) {
+        el.classList.add('hidden');
+        el.textContent = '';
+        return;
+      }
+      el.classList.remove('hidden', 'bg-blue-500/15', 'border-sky-500/30', 'text-sky-300', 'bg-rose-500/15', 'border-rose-500/30', 'text-rose-300');
+      el.classList.add('border');
+      if (type === 'loading') {
+        el.classList.add('bg-blue-500/15', 'border-sky-500/30', 'text-sky-300');
+        el.innerHTML = `<span class="inline-block w-4 h-4 border-2 border-sky-400 border-t-transparent rounded-full animate-spin shrink-0"></span><span>${text}</span>`;
+      } else {
+        el.classList.add('bg-rose-500/15', 'border-rose-500/30', 'text-rose-300');
+        el.innerHTML = `<span class="font-bold shrink-0">⚠</span><span>${text}</span>`;
+      }
+    }
+
+    function clearSignal() {
+      clearInterval(countdownInterval);
+      countdownInterval = null;
+      currentImageBase64 = null;
+
+      const prevImg = $('#prev');
+      if (prevImg) prevImg.removeAttribute('src');
+
+      $('#scanBox').classList.remove('scanning');
+      $('#previewWrapper').classList.add('hidden');
+      $('#previewWrapper').classList.remove('flex');
+      $('#dropzone').classList.remove('hidden');
+      $('#uploadHeader').classList.remove('hidden');
+      $('#signalResult').classList.add('hidden');
+      $('#signalResult').innerHTML = '';
+      setStatus(null, '');
+    }
+
+    $('#btnResetChart').addEventListener('click', () => {
+      clearSignal();
+      const chartInput = $('#chart');
+      if (chartInput) chartInput.value = '';
+    });
+
+    async function handleChartSelection(file) {
+      if (!file) return;
+      if (!isValidImageFile(file)) {
+        setStatus('error', 'Harap pilih file gambar chart yang valid (JPG, PNG, WEBP).');
+        return;
+      }
+
+      clearSignal();
+      setStatus('loading', 'Memuat gambar chart...');
+
+      try {
+        const processed = await readImageFile(file, 1400, 0.88);
+        currentImageBase64 = processed.base64Data;
+        currentImageMime = processed.mimeType;
+
+        const prevImg = $('#prev');
+        prevImg.src = processed.dataUrl;
+
+        $('#dropzone').classList.add('hidden');
+        $('#previewWrapper').classList.remove('hidden');
+        $('#previewWrapper').classList.add('flex');
+
+        // Langsung jalankan analisa AI setelah gambar tampil di kotak pratinjau
+        await analyzeChartWithGemini();
+      } catch {
+        clearSignal();
+        setStatus('error', 'Gagal membaca gambar. Silakan coba pilih foto chart lain.');
+      }
+    }
+
+    // Event Input File Chart (#chart)
+    $('#chart').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (file) {
+        await handleChartSelection(file);
+      }
+      // Reset nilai input di akhir handler agar memilih file yang sama tetap memicu event change
+      e.target.value = '';
+    });
+
+    // Dukungan Drag & Drop
+    const dropzoneEl = $('#dropzone');
+    ['dragenter', 'dragover'].forEach((evt) => {
+      dropzoneEl.addEventListener(evt, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dropzoneEl.classList.add('dragover');
+      });
+    });
+    ['dragleave', 'drop'].forEach((evt) => {
+      dropzoneEl.addEventListener(evt, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dropzoneEl.classList.remove('dragover');
+      });
+    });
+    dropzoneEl.addEventListener('drop', async (e) => {
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) {
+        await handleChartSelection(file);
+      }
+    });
+
+    // Dukungan Paste Screenshot (Ctrl+V / Clipboard)
+    window.addEventListener('paste', async (e) => {
+      if (!currentUserKey || $('#appSection').classList.contains('hidden')) return;
+      const items = e.clipboardData && e.clipboardData.items;
+      if (!items) return;
+      for (let i = 0; i < items.length; i++) {
+        if (items[i].type.indexOf('image') !== -1) {
+          const file = items[i].getAsFile();
+          if (file) {
+            e.preventDefault();
+            await handleChartSelection(file);
+            break;
+          }
+        }
+      }
+    });
+
+    $('#btnAnalyze').addEventListener('click', analyzeChartWithGemini);
+
+    const SYSTEM_PROMPT = `Kamu adalah analis teknikal XAUUSD (Gold / Emas) institusional profesional. Analisa HANYA berdasarkan gambar chart terlampir.
+Langkah analisa:
+1. Identifikasi timeframe, skala harga di sumbu kanan, dan harga terakhir (current price).
+2. Identifikasi struktur pasar (HH/HL/LH/LL), tren utama, area Support & Resistance kunci, Supply/Demand, pola candlestick, serta indikator yang terlihat.
+3. Tentukan setup trading terbaik (BUY atau SELL).
+
+Aturan Wajib:
+- Semua level harga HARUS sesuai dan proporsional dengan skala harga di sumbu kanan gambar chart.
+- Jika BUY: stop_loss < entry < tp1 < tp2 < tp3.
+- Jika SELL: tp3 < tp2 < tp1 < entry < stop_loss.
+- Letakkan Stop Loss di balik swing high/low atau struktur terdekat; TP1-TP3 di level resistance/support berikutnya dengan rasio minimal 1:1 pada TP1.
+- Jika pasar sedang konsolidasi/sideways (range), JANGAN ragu memberikan sinyal LIMIT di tepi range (BUY LIMIT di support range dengan entry di bawah harga terakhir, atau SELL LIMIT di resistance range dengan entry di atas harga terakhir), isi tipe_order "LIMIT" dan kondisi "konsolidasi range".
+- Jika tren momentum jelas, isi tipe_order "MARKET" dengan entry mendekati harga terakhir.
+- Array "penjelasan" harus berisi tepat 6 poin singkat (maksimal 14 kata per poin) yang menjelaskan:
+  [0] Alasan teknikal level Entry
+  [1] Alasan teknikal level Stop Loss
+  [2] Target teknikal TP1
+  [3] Target teknikal TP2
+  [4] Target teknikal TP3
+  [5] Kondisi invalidasi / manajemen risiko
+- Hitung nilai integer "akurasi" (rentang 60 hingga 98) secara realistis berdasarkan jumlah konfluensi teknikal yang terlihat di chart (kejelasan struktur HH/HL/LH/LL, arah tren, reaksi candle di area S&R/Supply-Demand, dan konfirmasi indikator).
+- Jika gambar BUKAN chart trading/emas atau angka harga tidak terbaca sama sekali, set valid=false dan jelaskan di field "alasan".`;
+
+    async function callGeminiWithRetry(payload, maxRetries = 3) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+
+      let delay = 1000;
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            if ((response.status === 429 || response.status >= 500) && attempt < maxRetries) {
+              await new Promise((r) => setTimeout(r, delay));
+              delay *= 2;
+              continue;
+            }
+            const errBody = await response.text();
+            throw new Error(`HTTP ${response.status}: ${errBody}`);
+          }
+
+          return await response.json();
+        } catch (err) {
+          if (attempt === maxRetries) throw err;
+          await new Promise((r) => setTimeout(r, delay));
+          delay *= 2;
+        }
+      }
+    }
+
+    function validatePriceOrder(sig) {
+      const { entry, stop_loss, tp1, tp2, tp3, arah } = sig;
+      const levels = [entry, stop_loss, tp1, tp2, tp3];
+      if (levels.some((v) => typeof v !== 'number' || !Number.isFinite(v))) return false;
+      if (arah === 'BUY') {
+        return stop_loss < entry && entry < tp1 && tp1 < tp2 && tp2 < tp3;
+      }
+      if (arah === 'SELL') {
+        return tp3 < tp2 && tp2 < tp1 && tp1 < entry && entry < stop_loss;
+      }
+      return false;
+    }
+
+    function normalizeAccuracy(rawAccuracy) {
+      if (typeof rawAccuracy === 'number' && Number.isFinite(rawAccuracy)) {
+        const rounded = Math.round(rawAccuracy);
+        return Math.min(98, Math.max(60, rounded));
+      }
+      if (typeof rawAccuracy === 'string') {
+        const numericMatch = rawAccuracy.match(/\d+/);
+        if (numericMatch) {
+          const parsed = parseInt(numericMatch[0], 10);
+          return Math.min(98, Math.max(60, parsed));
+        }
+        const lower = rawAccuracy.toLowerCase();
+        if (lower.includes('tinggi')) return 92;
+        if (lower.includes('sedang')) return 82;
+        if (lower.includes('rendah')) return 72;
+      }
+      return 85;
+    }
+
+    async function analyzeChartWithGemini() {
+      if (!currentImageBase64) return;
+
+      const btnAnalyze = $('#btnAnalyze');
+      const scanBox = $('#scanBox');
+
+      btnAnalyze.disabled = true;
+      scanBox.classList.add('scanning');
+      $('#signalResult').classList.add('hidden');
+      setStatus('loading', 'Memindai struktur candlestick & skala harga XAUUSD...');
+
+      const payload = {
+        systemInstruction: {
+          parts: [{ text: SYSTEM_PROMPT }]
+        },
+        contents: [
+          {
+            role: 'user',
+            parts: [
+              { text: 'Analisa gambar chart XAUUSD ini dan berikan sinyal trading presisi dalam format JSON.' },
+              {
+                inlineData: {
+                  mimeType: currentImageMime || 'image/jpeg',
+                  data: currentImageBase64
+                }
+              }
+            ]
+          }
+        ],
+        generationConfig: {
+          temperature: 0.2,
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: 'OBJECT',
+            properties: {
+              valid: { type: 'BOOLEAN' },
+              alasan: { type: 'STRING' },
+              arah: { type: 'STRING', enum: ['BUY', 'SELL'] },
+              tipe_order: { type: 'STRING', enum: ['MARKET', 'LIMIT'] },
+              kondisi: { type: 'STRING' },
+              timeframe: { type: 'STRING' },
+              harga_terakhir: { type: 'NUMBER' },
+              entry: { type: 'NUMBER' },
+              stop_loss: { type: 'NUMBER' },
+              tp1: { type: 'NUMBER' },
+              tp2: { type: 'NUMBER' },
+              tp3: { type: 'NUMBER' },
+              akurasi: { type: 'INTEGER' },
+              penjelasan: {
+                type: 'ARRAY',
+                items: { type: 'STRING' }
+              }
+            },
+            required: [
+              'valid', 'alasan', 'arah', 'tipe_order', 'kondisi',
+              'timeframe', 'harga_terakhir', 'entry', 'stop_loss',
+              'tp1', 'tp2', 'tp3', 'akurasi', 'penjelasan'
+            ]
+          }
+        }
+      };
+
+      try {
+        const result = await callGeminiWithRetry(payload);
+        const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+        if (!rawText) {
+          throw new Error('Respons AI kosong.');
+        }
+
+        const signalData = JSON.parse(rawText);
+        setStatus(null, '');
+        renderSignalResult(signalData);
+      } catch {
+        setStatus('error', 'Analisa gagal diproses. Pastikan koneksi internet stabil dan foto chart terlihat jelas.');
+      } finally {
+        btnAnalyze.disabled = false;
+        scanBox.classList.remove('scanning');
+        const btnSpan = btnAnalyze.querySelector('span');
+        if (btnSpan) btnSpan.textContent = 'Scan Ulang';
+      }
+    }
+
+    // ==================== RENDER HASIL SINYAL & TIMER 3 MENIT ====================
+    function formatPrice(num) {
+      if (typeof num !== 'number' || !Number.isFinite(num)) return '-';
+      return num.toFixed(2);
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str ?? '';
+      return div.innerHTML;
+    }
+
+    function renderSignalResult(s) {
+      const container = $('#signalResult');
+      container.innerHTML = '';
+      container.classList.remove('hidden');
+      $('#uploadHeader').classList.add('hidden');
+
+      const isValidSignal =
+        s &&
+        s.valid === true &&
+        (s.arah === 'BUY' || s.arah === 'SELL') &&
+        validatePriceOrder(s);
+
+      if (!isValidSignal) {
+        const reason =
+          s && s.valid === true && !validatePriceOrder(s)
+            ? 'Level harga yang terbaca tidak konsisten secara matematis. Demi keamanan, sinyal dibatalkan. Unggah screenshot chart yang lebih jelas.'
+            : (s && s.alasan) || 'Chart tidak terbaca sebagai XAUUSD atau skala harga kurang jelas. Silakan unggah ulang.';
+
+        container.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-extrabold tracking-wider bg-slate-800 text-slate-200 border border-slate-600/60">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+              TIDAK ADA SINYAL
+            </span>
+            <div id="signalTimerBadge" class="text-[11px] font-mono-num font-bold px-3 py-1 rounded-full bg-blue-950/80 border border-sky-500/40 text-sky-300">
+              ⏳ 03:00
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed bg-slate-900/70 p-3.5 rounded-2xl border border-slate-800">
+            ${escapeHtml(reason)}
+          </p>
+        `;
+      } else {
+        const isBuy = s.arah === 'BUY';
+        const badgeStyle = isBuy
+          ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/50 shadow-[0_0_20px_rgba(34,197,94,0.25)]'
+          : 'bg-rose-500/15 text-rose-300 border-rose-500/50 shadow-[0_0_20px_rgba(225,29,72,0.25)]';
+        const dotColor = isBuy ? 'bg-emerald-400' : 'bg-rose-400';
+        const orderLabel = s.tipe_order === 'LIMIT' ? `${s.arah} LIMIT` : `${s.arah} MARKET`;
+
+        const P = Array.isArray(s.penjelasan) ? s.penjelasan : [];
+        const timelineItems = [
+          { label: 'ENTRY', price: formatPrice(s.entry), color: '#38bdf8', desc: P[0] || '-' },
+          { label: 'STOP LOSS', price: formatPrice(s.stop_loss), color: '#fb7185', desc: P[1] || '-' },
+          { label: 'TP 1', price: formatPrice(s.tp1), color: '#22c55e', desc: P[2] || '-' },
+          { label: 'TP 2', price: formatPrice(s.tp2), color: '#22c55e', desc: P[3] || '-' },
+          { label: 'TP 3', price: formatPrice(s.tp3), color: '#22c55e', desc: P[4] || '-' }
+        ].sort((a, b) => parseFloat(b.price) - parseFloat(a.price));
+
+        const timelineHtml = timelineItems
+          .map(
+            (item) => `
+            <div class="relative pl-7 py-1.5">
+              <span class="absolute left-1 top-2.5 w-3.5 h-3.5 rounded-full border-2 border-slate-950" style="background-color: ${item.color}; box-shadow: 0 0 10px ${item.color};"></span>
+              <div class="text-[11px] font-bold tracking-wider uppercase" style="color: ${item.color};">
+                ${item.label} <span class="font-mono-num text-slate-200 ml-1">• ${item.price}</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-snug mt-0.5">${escapeHtml(item.desc)}</p>
+            </div>
+          `
+          )
+          .join('');
+
+        const riskNote = P[5]
+          ? `<div class="mt-3 p-3 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-200 leading-relaxed flex items-start gap-2">
+              <span class="text-rose-400 font-bold shrink-0">⚠</span>
+              <span>${escapeHtml(P[5])}</span>
+            </div>`
+          : '';
+
+        container.innerHTML = `
+          <!-- Header Sinyal & Timer -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold tracking-wider border ${badgeStyle}">
+              <span class="w-2 h-2 rounded-full ${dotColor} animate-ping"></span>
+              ${escapeHtml(orderLabel)} XAUUSD
+            </span>
+            <div id="signalTimerBadge" class="text-[11px] font-mono-num font-bold px-3 py-1 rounded-full border border-sky-500/40 text-sky-200 transition-all">
+              ⏳ 03:00
+            </div>
+          </div>
+
+          <!-- Metadata Chart -->
+          <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400 mb-3.5">
+            <span class="px-2 py-0.5 rounded-md bg-slate-900/90 border border-slate-800 text-slate-200 font-semibold">TF: ${escapeHtml(s.timeframe || '-')}</span>
+            <span class="px-2 py-0.5 rounded-md bg-slate-900/90 border border-slate-800 text-sky-300 font-mono-num">Harga: ${formatPrice(s.harga_terakhir)}</span>
+            <span class="px-2 py-0.5 rounded-md bg-blue-500/15 border border-sky-500/35 text-sky-200 font-mono-num font-bold">Akurat: ${normalizeAccuracy(s.akurasi)}%</span>
+            ${s.kondisi ? `<span class="px-2 py-0.5 rounded-md bg-slate-900/90 border border-slate-800 text-slate-300 capitalize">${escapeHtml(s.kondisi)}</span>` : ''}
+          </div>
+
+          <!-- Grid Harga Utama (Entry & SL) -->
+          <div class="grid grid-cols-2 gap-2.5 mb-2.5">
+            <div class="p-3 rounded-2xl bg-blue-500/10 border border-sky-500/35 text-center">
+              <span class="block text-[10px] font-bold tracking-widest text-sky-300 uppercase mb-0.5">◆ Entry Zone</span>
+              <b class="font-mono-num text-lg sm:text-xl font-extrabold text-white">${formatPrice(s.entry)}</b>
+            </div>
+            <div class="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/35 text-center">
+              <span class="block text-[10px] font-bold tracking-widest text-rose-300 uppercase mb-0.5">▼ Stop Loss</span>
+              <b class="font-mono-num text-lg sm:text-xl font-extrabold text-rose-400">${formatPrice(s.stop_loss)}</b>
+            </div>
+          </div>
+
+          <!-- Grid Target Profit (TP1, TP2, TP3) -->
+          <div class="grid grid-cols-3 gap-2 mb-4">
+            <div class="p-2.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-center">
+              <span class="block text-[10px] font-bold tracking-wider text-emerald-300 uppercase mb-0.5">▲ TP 1</span>
+              <b class="font-mono-num text-sm sm:text-base font-bold text-emerald-400">${formatPrice(s.tp1)}</b>
+            </div>
+            <div class="p-2.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-center">
+              <span class="block text-[10px] font-bold tracking-wider text-emerald-300 uppercase mb-0.5">▲ TP 2</span>
+              <b class="font-mono-num text-sm sm:text-base font-bold text-emerald-400">${formatPrice(s.tp2)}</b>
+            </div>
+            <div class="p-2.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-center">
+              <span class="block text-[10px] font-bold tracking-wider text-emerald-300 uppercase mb-0.5">▲ TP 3</span>
+              <b class="font-mono-num text-sm sm:text-base font-bold text-emerald-400">${formatPrice(s.tp3)}</b>
+            </div>
+          </div>
+
+          <!-- Penjelasan Teknikal -->
+          <div class="text-[11px] font-bold tracking-[0.2em] uppercase text-sky-400 mb-2">
+            Analisa Struktur &amp; Level
+          </div>
+          <div class="timeline-line space-y-1 bg-slate-950/50 p-3 rounded-2xl border border-slate-800/80">
+            ${timelineHtml}
+          </div>
+
+          ${riskNote}
+        `;
+      }
+
+      // Mulai Countdown 3 Menit (180.000 ms)
+      startSignalTimer(180000);
+    }
+
+    function startSignalTimer(durationMs) {
+      clearInterval(countdownInterval);
+      const expiresAt = Date.now() + durationMs;
+      const badgeEl = $('#signalTimerBadge');
+
+      const updateTimer = () => {
+        const remaining = expiresAt - Date.now();
+        if (remaining <= 0) {
+          clearSignal();
+          return;
+        }
+        const mins = String(Math.floor(remaining / 60000)).padStart(2, '0');
+        const secs = String(Math.floor((remaining % 60000) / 1000)).padStart(2, '0');
+        const ratio = Math.max(0, Math.min(1, remaining / durationMs)) * 100;
+
+        if (badgeEl) {
+          badgeEl.textContent = `⏳ ${mins}:${secs}`;
+          badgeEl.style.background = `linear-gradient(90deg, rgba(37,99,235,0.38) ${ratio}%, rgba(225,29,72,0.20) ${ratio}%)`;
+        }
+      };
+
+      updateTimer();
+      countdownInterval = setInterval(updateTimer, 1000);
+    }
+
+    // ==================== INISIALISASI SESI ====================
+    (() => {
+      const savedSession = storage.get('stp_session', null);
+      const users = storage.get('stp_users', {});
+      if (savedSession && users[savedSession]) {
+        enterApp(savedSession);
+      }
+    })();
+  </script>
+</body>
+</html>
